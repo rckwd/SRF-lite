@@ -1,0 +1,4 @@
+-keep class androidx.room.** { *; }
+-keep class com.rckwd.srflite.data.** { *; }
+-keep class com.google.mlkit.** { *; }
+-dontwarn com.google.mlkit.**
