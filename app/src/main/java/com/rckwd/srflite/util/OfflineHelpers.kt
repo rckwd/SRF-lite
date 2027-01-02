@@ -129,21 +129,18 @@ fun exportRecords(context: Context, records: List<ScanRecord>, format: String, s
     val content = if (isCsv) {
         val sb = StringBuilder()
         // UTF-8 BOM agar Excel langsung membaca kolom & karakter dengan benar
-        sb.append('﻿')
-        sb.append("Resi,Mode,Tanggal,Jam
-")
+        sb.append('\uFEFF')
+        sb.append("Resi,Mode,Tanggal,Jam\r\n")
         val df = SimpleDateFormat("yyyy-MM-dd", Locale.US)
         val tf = SimpleDateFormat("HH:mm:ss", Locale.US)
         records.forEach { r ->
             val d = Date(r.timestamp)
-            val safeResi = r.resi.replace(""", """")
-            sb.append(""$safeResi",${r.mode},${df.format(d)},${tf.format(d)}
-")
+            val safeResi = r.resi.replace("\"", "\"\"")
+            sb.append("\"$safeResi\",${r.mode},${df.format(d)},${tf.format(d)}\r\n")
         }
         sb.toString()
     } else {
-        records.joinToString("
-") { it.resi }
+        records.joinToString("\n") { it.resi }
     }
 
     val bytes = content.toByteArray(Charsets.UTF_8)
