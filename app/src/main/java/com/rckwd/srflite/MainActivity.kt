@@ -165,7 +165,7 @@ private fun SrfLiteApp(db: AppDatabase, prefs: LitePrefs) {
     }
 
     fun handleScan(raw: String) {
-        val clean = raw.trim().uppercase().replace(Regex("[^A-Z0-9\-_]"), "")
+        val clean = raw.trim().uppercase().replace(Regex("[^A-Z0-9\\-_]"), "")
         if (clean.length < 4) return
         val now = System.currentTimeMillis()
         if (clean == lastRawCode && (now - lastRawTime) < 1800L) return
